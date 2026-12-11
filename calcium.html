@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canxi (Calcium - Ca) | Nguyên Tố Hóa Học Số 20 & Phòng Thí Nghiệm 2D</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Tải Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#090d16',
+                        coral: {
+                            DEFAULT: '#ff5a36',
+                            light: '#fb923c',
+                            dark: '#c2410c'
+                        },
+                        ivory: '#f8f5f0',
+                        slate: {
+                            850: '#131a29',
+                            900: '#0f1623',
+                            950: '#090d16',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-obsidian text-slate-200 font-sans antialiased selection:bg-[#ff5a36] selection:text-white">
+
+    <!-- 1. Thanh điều hướng cố định (Sticky Header) -->
+    <header class="sticky top-0 z-50 bg-obsidian/85 backdrop-blur-md border-b border-orange-500/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo / Huy hiệu 20 Ca — Calcium -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#ff5a36]/30 via-[#fb923c]/20 to-slate-900 border border-[#ff5a36]/60 flex flex-col items-center justify-center shadow-[0_0_16px_rgba(255,90,54,0.35)] group-hover:border-orange-300 transition-all">
+                        <span class="text-[10px] font-mono leading-none text-[#fb923c] font-bold">20</span>
+                        <span class="text-base font-extrabold leading-tight text-ivory">Ca</span>
+                    </div>
+                    <div>
+                        <span class="font-bold text-base sm:text-lg tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-[#ff5a36] via-[#fb923c] to-ivory block leading-none">20 Ca — CALCIUM</span>
+                        <span class="text-xs text-slate-400 font-medium">Kim loại kiềm thổ • Nhóm IIA (2)</span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden lg:flex items-center space-x-1">
+                    <a href="#tong-quan" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-[#fb923c] hover:bg-orange-950/30 transition-all">Tổng quan</a>
+                    <a href="#mo-hinh-nguyen-tu" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-[#fb923c] hover:bg-orange-950/30 transition-all">Mô hình nguyên tử</a>
+                    <a href="#thi-nghiem" class="px-3 py-2 rounded-lg text-sm font-medium text-[#fb923c] hover:text-orange-200 bg-[#ff5a36]/15 border border-[#ff5a36]/35 transition-all flex items-center gap-1.5">
+                        <i data-lucide="flask-conical" class="w-4 h-4 text-[#ff5a36]"></i> Thí nghiệm tương tác
+                    </a>
+                    <a href="#tinh-chat-sinh-hoc" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-[#fb923c] hover:bg-orange-950/30 transition-all">Tính chất & Sinh học</a>
+                    <a href="#ung-dung" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-[#fb923c] hover:bg-orange-950/30 transition-all">Ứng dụng</a>
+                </nav>
+
+                <!-- Nút Menu Mobile -->
+                <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 focus:outline-none" aria-label="Mở menu">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-slate-900 border-b border-slate-800 px-4 pt-2 pb-4 space-y-1">
+            <a href="#tong-quan" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-[#fb923c]">1. Tổng quan & Thông số chuẩn</a>
+            <a href="#mo-hinh-nguyen-tu" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-[#fb923c]">2. Mô hình nguyên tử Bohr 2D</a>
+            <a href="#thi-nghiem" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-[#fb923c] hover:bg-orange-950/40">3. Thí nghiệm tương tác 2D</a>
+            <a href="#tinh-chat-sinh-hoc" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-[#fb923c]">4. Tính chất, Sinh học & Đối chiếu</a>
+            <a href="#ung-dung" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-[#fb923c]">5. Ứng dụng Công nghiệp & Y tế</a>
+        </div>
+    </header>
+
+    <!-- 2. Phần Hero & Bảng thông số kỹ thuật chuẩn -->
+    <section id="tong-quan" class="relative pt-10 pb-16 lg:pt-16 lg:pb-24 overflow-hidden">
+        <!-- Hiệu ứng nền ánh cam đỏ san hô & trắng ngà khoáng chất -->
+        <div class="absolute top-0 right-1/4 w-[540px] h-[540px] bg-[#ff5a36]/15 rounded-full blur-3xl -z-10"></div>
+        <div class="absolute bottom-0 left-10 w-[420px] h-[420px] bg-[#fb923c]/10 rounded-full blur-3xl -z-10"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                
+                <!-- Cột trái: Giới thiệu tổng quan -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-950/60 border border-[#ff5a36]/40 text-[#fb923c] text-xs font-semibold uppercase tracking-wider shadow-[0_0_20px_rgba(255,90,54,0.2)]">
+                        <span class="w-2 h-2 rounded-full bg-[#ff5a36] animate-ping"></span>
+                        Kim loại kiềm thổ • Nhóm IIA (2) • Chu kỳ 4
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-ivory leading-tight">
+                        Canxi <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#ff5a36] via-[#fb923c] to-amber-200">(Calcium - Ca)</span>
+                    </h1>
+                    
+                    <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+                        <strong class="text-ivory">Canxi</strong> (tên Latinh: <em class="text-[#fb923c]">Calx</em> – nghĩa là đá vôi) là nguyên tố hóa học có số hiệu nguyên tử <strong class="text-[#ff5a36] font-mono">20</strong>. Được nhà hóa học người Anh <strong class="text-ivory">Humphry Davy</strong> phân lập lần đầu tiên vào năm <span class="font-mono text-[#fb923c]">1808</span> bằng phương pháp điện phân hỗn hợp vôi (CaO) và oxit thủy ngân, Canxi là một kim loại kiềm thổ màu trắng bạc, tương đối mềm và hoạt động hóa học mạnh.
+                    </p>
+
+                    <p class="text-sm sm:text-base text-slate-400 leading-relaxed">
+                        Là nguyên tố phổ biến thứ 5 trong vỏ Trái Đất (chiếm ~4.15% khối lượng) và là <strong class="text-ivory">kim loại phong phú nhất trong cơ thể con người</strong>, Canxi kiến tạo nên hệ xương răng vững chắc, điều hòa nhịp tim, co cơ, đông máu và tạo nên các kỳ quan địa chất đá vôi – thạch nhũ trên toàn cầu.
+                    </p>
+
+                    <!-- 3 Thẻ nổi bật nhanh -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 pt-2">
+                        <div class="bg-slate-900/90 border border-[#ff5a36]/30 rounded-2xl p-4 hover:border-[#ff5a36]/60 transition-colors">
+                            <div class="text-xs text-slate-400 mb-1">Cấu hình electron</div>
+                            <div class="font-mono text-sm sm:text-base font-bold text-[#fb923c]">[Ar] 4s²</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">2 electron hóa trị dễ nhường</div>
+                        </div>
+                        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 hover:border-[#fb923c]/40 transition-colors">
+                            <div class="text-xs text-slate-400 mb-1">Khối lượng riêng (20°C)</div>
+                            <div class="font-mono text-sm sm:text-base font-bold text-ivory">1.55 g/cm³</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">Nặng hơn nước (chìm trong nước)</div>
+                        </div>
+                        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 hover:border-[#ff5a36]/40 transition-colors">
+                            <div class="text-xs text-slate-400 mb-1">Màu thử ngọn lửa</div>
+                            <div class="text-sm sm:text-base font-bold text-[#ff5a36]">Đỏ gạch / Cam đỏ</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">Bước sóng đặc trưng ~622 nm</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Thẻ ô nguyên tố chuẩn & Bảng thông số kỹ thuật -->
+                <div class="lg:col-span-5">
+                    <div class="bg-gradient-to-b from-slate-900 to-slate-900/95 border border-[#ff5a36]/40 rounded-3xl p-6 sm:p-8 shadow-[0_0_45px_rgba(255,90,54,0.18)] relative overflow-hidden">
+                        <!-- Dải phát sáng màu cam đỏ ngọn lửa Canxi -->
+                        <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-[#ff5a36] via-[#fb923c] to-ivory"></div>
+                        
+                        <!-- Thẻ Ô Nguyên Tố Bảng Tuần Hoàn [20 Ca] -->
+                        <div class="flex items-center justify-between bg-obsidian/95 border border-[#ff5a36]/40 rounded-2xl p-5 mb-6 relative overflow-hidden shadow-inner">
+                            <div class="absolute -right-8 -bottom-8 w-36 h-36 bg-[#ff5a36]/25 rounded-full blur-2xl"></div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-sm font-mono font-bold text-[#fb923c]">20</span>
+                                    <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-[#ff5a36]/15 text-[#fb923c] border border-[#ff5a36]/30">Kim loại kiềm thổ (Nhóm IIA)</span>
+                                </div>
+                                <span class="text-6xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-br from-ivory via-orange-100 to-[#ff5a36] block my-1 drop-shadow-[0_0_14px_rgba(255,90,54,0.45)]">Ca</span>
+                                <span class="text-sm font-semibold text-ivory block">Canxi (Calcium)</span>
+                                <span class="text-xs font-mono text-slate-400">[Ar] 4s² • Chu kỳ 4</span>
+                            </div>
+                            <div class="text-right space-y-1 font-mono text-xs sm:text-sm text-slate-400 relative z-10">
+                                <div class="text-lg sm:text-xl font-bold text-ivory mb-1">40.078 u</div>
+                                <div>2</div>
+                                <div>8</div>
+                                <div>8</div>
+                                <div class="text-[#ff5a36] font-bold text-base">2</div>
+                            </div>
+                        </div>
+
+                        <!-- Bảng thông số lý - hóa chi tiết -->
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-[#fb923c] mb-3 flex items-center gap-2">
+                            <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+                            Thông số kỹ thuật lý – hóa chuẩn
+                        </h3>
+                        
+                        <div class="divide-y divide-slate-800/80 text-xs sm:text-sm">
+                            <div class="py-1.5 flex justify-between items-center">
+                                <span class="text-slate-400">Vị trí bảng tuần hoàn</span>
+                                <span class="font-semibold text-ivory">Nhóm 2 (IIA) • Chu kỳ 4 • Khối s</span>
+                            </div>
+                            <div class="py-1.5 flex justify-between items-center">
+                                <span class="text-slate-400">Trạng thái ở 20°C</span>
+                                <span class="font-semibold text-slate-200">Rắn (Kim loại ánh bạc)</span>
+                            </div>
+                            <div class="py-1.5 flex justify-between items-center">
+                                <span class="text-slate-400">Khối lượng riêng</span>
+                                <span class="font-mono font-semibold text-ivory">1.55 g/cm³</span>
+                            </div>
+                            <div class="py-1.5 flex justify-between items-center">
+                                <span class="text-slate-400">Nhiệt độ nóng chảy / sôi</span>
+                                <span class="font-mono font-semibold text-[#fb923c]">842 °C / 1484 °C</span>
+                            </div>
+                            <div class="py-1.5 flex justify-between items-center">
+                                <span class="text-slate-400">Độ âm điện (Pauling)</span>
+                                <span class="font-mono font-semibold text-slate-200">1.00</span>
+                            </div>
+                            <div class="py-1.5 flex justify-between items-center">
+                                <span class="text-slate-400">Năng lượng ion hóa 1 & 2</span>
+                                <span class="font-mono font-semibold text-amber-200">589.8 / 1145.4 kJ/mol</span>
+                            </div>
+                            <div class="py-1.5 flex justify-between items-center">
+                                <span class="text-slate-400">Màu thử ngọn lửa</span>
+                                <span class="inline-flex items-center gap-1.5 font-semibold text-[#ff5a36]">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-[#ff5a36] shadow-[0_0_8px_#ff5a36]"></span>
+                                    Đỏ gạch / Cam đỏ (~622 nm)
+                                </span>
+                            </div>
+                            <div class="py-1.5 flex justify-between items-center">
+                                <span class="text-slate-400">Đồng vị phổ biến nhất</span>
+                                <span class="font-mono font-bold text-emerald-400">⁴⁰Ca (chiếm 96.94%)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Mô phỏng cấu trúc nguyên tử Bohr 2D tương tác (HTML5 Canvas) -->
+    <section id="mo-hinh-nguyen-tu" class="py-16 bg-slate-900/50 border-y border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-10">
+                <span class="text-[#ff5a36] font-mono text-xs font-bold uppercase tracking-widest">Mô phỏng lượng tử trực quan 2D</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-ivory mt-1">Cấu Trúc Nguyên Tử Canxi (<sup>40</sup>Ca) & Ion Hóa Ca²⁺</h2>
+                <p class="text-slate-400 mt-3 text-sm sm:text-base">
+                    Quan sát hạt nhân bền vững gồm <strong class="text-rose-400">20 proton</strong> và <strong class="text-slate-300">20 neutron</strong> cùng <strong class="text-[#fb923c]">20 electron</strong> chuyển động trên 4 lớp vỏ: <span class="font-mono text-ivory">K(2), L(8), M(8), N(2)</span>. Nhấn kích hoạt quá trình <strong class="text-[#ff5a36]">Ion hóa (Ca → Ca²⁺ + 2e⁻)</strong> để quan sát 2 electron hóa trị <span class="font-mono">4s²</span> tách ra kèm phát xạ photon đỏ gạch/cam rực rỡ.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Khung Canvas mô phỏng nguyên tử -->
+                <div class="lg:col-span-7 bg-obsidian border border-slate-800 rounded-3xl p-4 sm:p-6 shadow-xl relative">
+                    <div id="atom-canvas-wrapper" class="w-full aspect-square max-h-[500px] mx-auto relative">
+                        <canvas id="atomCanvas" class="w-full h-full block rounded-2xl cursor-pointer"></canvas>
+                        
+                        <!-- Nhãn trạng thái nguyên tử trên góc Canvas -->
+                        <div class="absolute top-3 left-3 right-3 sm:right-auto bg-slate-900/90 backdrop-blur border border-[#ff5a36]/35 rounded-xl px-3.5 py-2 text-xs pointer-events-none">
+                            <div class="font-bold text-[#fb923c]" id="atom-status-title">Nguyên tử trung hòa ⁴⁰Ca (20 p⁺, 20 e⁻)</div>
+                            <div class="text-slate-300 mt-0.5" id="atom-status-desc">Lớp N (4s²) có 2 electron hóa trị dễ nhường tạo ion Ca²⁺</div>
+                        </div>
+                    </div>
+
+                    <!-- Thanh điều khiển mô phỏng -->
+                    <div class="mt-4 pt-4 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button id="ionizeBtn" class="px-4 py-2 rounded-xl bg-gradient-to-r from-[#ff5a36] to-[#fb923c] hover:from-orange-500 hover:to-amber-400 text-white font-bold text-xs sm:text-sm flex items-center gap-1.5 transition-all shadow-[0_0_20px_rgba(255,90,54,0.38)]">
+                                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                                <span id="ionizeBtnText">Ion hóa (Ca → Ca²⁺ + 2e⁻)</span>
+                            </button>
+                            <button id="toggleAtomAnimBtn" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-xs sm:text-sm flex items-center gap-1.5 transition-colors">
+                                <i data-lucide="pause" class="w-4 h-4"></i>
+                                <span>Tạm dừng</span>
+                            </button>
+                        </div>
+
+                        <!-- Thanh trượt tốc độ quay quỹ đạo -->
+                        <div class="flex items-center gap-2 text-xs text-slate-400">
+                            <label for="atomSpeedRange" class="font-medium">Tốc độ:</label>
+                            <input id="atomSpeedRange" type="range" min="0.2" max="2.5" step="0.1" value="1" class="w-20 sm:w-24 accent-[#ff5a36] cursor-pointer">
+                            <span id="atomSpeedValue" class="font-mono text-[#fb923c] w-8">1.0x</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bảng điều khiển 4 lớp vỏ Electron & Vai trò hóa học -->
+                <div class="lg:col-span-5 space-y-5">
+                    <!-- Thẻ Hạt nhân 40Ca -->
+                    <div class="bg-obsidian border border-slate-800 rounded-2xl p-5">
+                        <h3 class="text-base font-bold text-ivory flex items-center gap-2 mb-3">
+                            <span class="w-3 h-3 rounded-full bg-gradient-to-r from-[#ff5a36] to-[#fb923c]"></span>
+                            Hạt nhân đồng vị bền <sup>40</sup>Ca (chiếm 96.94%)
+                        </h3>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-slate-900 rounded-xl p-3 border border-[#ff5a36]/25">
+                                <div class="text-xs text-slate-400">Số Proton (p⁺)</div>
+                                <div class="text-2xl font-mono font-bold text-[#ff5a36] mt-0.5">20</div>
+                                <div class="text-[11px] text-slate-500">Điện tích hạt nhân +20</div>
+                            </div>
+                            <div class="bg-slate-900 rounded-xl p-3 border border-slate-700/60">
+                                <div class="text-xs text-slate-400">Số Neutron (n⁰)</div>
+                                <div class="text-2xl font-mono font-bold text-ivory mt-0.5">20</div>
+                                <div class="text-[11px] text-slate-500">Số khối A = 40 (Bền kép)</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Danh sách 4 lớp vỏ tương tác -->
+                    <div class="bg-obsidian border border-slate-800 rounded-2xl p-5">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-base font-bold text-ivory">4 Lớp Vỏ Electron</h3>
+                            <button id="resetShellSelectBtn" class="text-xs text-[#fb923c] hover:text-orange-300 font-medium">Hiển thị tất cả</button>
+                        </div>
+                        <div id="shell-list" class="space-y-2.5">
+                            <!-- Render tự động bằng JS -->
+                        </div>
+                        
+                        <!-- Hộp giải thích mức năng lượng và vai trò hóa học -->
+                        <div id="shell-chem-role" class="mt-4 p-3.5 rounded-xl bg-orange-950/30 border border-[#ff5a36]/30 text-xs text-slate-300 leading-relaxed">
+                            <strong class="text-[#fb923c] block mb-1">Vai trò hóa trị 2+ đặc trưng:</strong>
+                            Hai electron ở lớp ngoài cùng <span class="font-mono text-ivory">4s²</span> có năng lượng ion hóa thấp (<span class="font-mono text-amber-200">IE₁ = 589.8 kJ/mol</span>, <span class="font-mono text-amber-200">IE₂ = 1145.4 kJ/mol</span>). Canxi dễ dàng nhường đồng thời cả 2 electron này để trở thành cation <span class="font-mono text-[#ff5a36] font-bold">Ca²⁺</span> có cấu hình khí hiếm Argon (<span class="font-mono">[Ar]</span>) siêu bền.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Phòng thí nghiệm ảo 2D (Interactive Lab — HTML5 Canvas) gồm 2 chế độ chuyển đổi trực tiếp -->
+    <section id="thi-nghiem" class="py-16 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-orange-950/20 via-obsidian to-obsidian -z-10"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-8 gap-4">
+                <div class="max-w-2xl">
+                    <span class="text-[#ff5a36] font-mono text-xs font-bold uppercase tracking-widest">Phòng thí nghiệm hóa học ảo 2D</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-ivory mt-1">Thí Nghiệm Tương Tác Với Canxi</h2>
+                    <p class="text-slate-400 mt-2 text-sm sm:text-base">
+                        Chuyển đổi trực tiếp giữa 2 thí nghiệm kinh điển để quan sát tính chất hóa học và quang phổ phát xạ đặc trưng của Canxi.
+                    </p>
+                </div>
+
+                <!-- Bộ chuyển đổi 2 chế độ thí nghiệm -->
+                <div class="inline-flex p-1.5 rounded-2xl bg-slate-900 border border-slate-800 self-start lg:self-auto">
+                    <button id="modeWaterBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-[#ff5a36] to-[#fb923c] text-white shadow-md transition-all flex items-center gap-2">
+                        <i data-lucide="droplets" class="w-4 h-4"></i>
+                        <span>1. Ca tác dụng với nước</span>
+                    </button>
+                    <button id="modeFlameBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-400 hover:text-ivory transition-all flex items-center gap-2">
+                        <i data-lucide="flame" class="w-4 h-4"></i>
+                        <span>2. Thử màu ngọn lửa (Ca²⁺)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- CHẾ ĐỘ 1: PHẢN ỨNG CANXI VỚI NƯỚC & THỬ PHENOLPHTHALEIN -->
+            <div id="panel-water-lab" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Khung Canvas Cốc Thí Nghiệm -->
+                <div class="lg:col-span-7 bg-obsidian border border-[#ff5a36]/30 rounded-3xl p-4 sm:p-6 shadow-2xl flex flex-col justify-between">
+                    <div id="water-canvas-wrapper" class="w-full aspect-[4/3] max-h-[440px] mx-auto relative">
+                        <canvas id="waterCanvas" class="w-full h-full block rounded-2xl"></canvas>
+                        
+                        <!-- Đồng hồ đo pH, Nhiệt độ & Trạng thái trực tiếp -->
+                        <div class="absolute top-3 left-3 bg-slate-900/90 backdrop-blur border border-slate-700/80 rounded-xl px-3.5 py-2 text-xs space-y-1 pointer-events-none">
+                            <div class="flex items-center gap-3">
+                                <span>Độ pH: <strong id="water-ph-readout" class="font-mono text-cyan-300">7.0</strong></span>
+                                <span class="text-slate-600">|</span>
+                                <span>Nhiệt độ: <strong id="water-temp-readout" class="font-mono text-[#fb923c]">25.0 °C</strong></span>
+                            </div>
+                            <div class="text-slate-300">Trạng thái: <strong id="water-state-readout" class="text-ivory">Sẵn sàng thả mẩu Canxi</strong></div>
+                        </div>
+                    </div>
+
+                    <!-- Thanh điều khiển thí nghiệm nước -->
+                    <div class="mt-4 pt-4 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-2">
+                            <button id="dropCalciumBtn" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#ff5a36] to-[#fb923c] hover:from-orange-500 hover:to-amber-400 text-white font-bold text-xs sm:text-sm flex items-center gap-2 transition-all shadow-[0_0_20px_rgba(255,90,54,0.35)]">
+                                <i data-lucide="arrow-down-circle" class="w-4 h-4"></i>
+                                <span>Thả mẩu Canxi vào cốc nước</span>
+                            </button>
+                            <button id="resetWaterLabBtn" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition-colors">
+                                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                                <span>Làm lại</span>
+                            </button>
+                        </div>
+
+                        <!-- Bộ chọn khối lượng mẩu Canxi (0.5g, 1.0g, 2.0g) -->
+                        <div class="flex items-center gap-1 bg-slate-900 p-1 rounded-xl border border-slate-800">
+                            <span class="text-xs text-slate-400 px-2">Khối lượng:</span>
+                            <button type="button" data-mass="0.5" class="ca-mass-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-colors">0.5g</button>
+                            <button type="button" data-mass="1.0" class="ca-mass-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#ff5a36] text-white transition-colors">1.0g</button>
+                            <button type="button" data-mass="2.0" class="ca-mass-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-colors">2.0g</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Phương trình phản ứng & Giải thích hiện tượng -->
+                <div class="lg:col-span-5 bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-5">
+                    <div class="space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#ff5a36]/15 border border-[#ff5a36]/35 text-[#fb923c] text-xs font-mono font-bold">
+                            PHẢN ỨNG TẠO NƯỚC VÔI ĐỤC & KHÍ HYDRO
+                        </div>
+                        
+                        <!-- Phương trình hóa học cân bằng -->
+                        <div class="bg-obsidian border border-[#ff5a36]/35 rounded-2xl p-4 text-center shadow-inner">
+                            <div class="font-mono text-base sm:text-lg font-bold text-ivory tracking-wide">
+                                Ca<span class="text-xs text-slate-400">(r)</span> + 2H₂O<span class="text-xs text-slate-400">(l)</span> → Ca(OH)₂<span class="text-xs text-pink-400">(dd/↓)</span> + H₂<span class="text-xs text-cyan-300">(k)↑</span>
+                            </div>
+                            <div class="text-xs font-mono text-amber-200 mt-1.5">ΔH° = -414.8 kJ/mol • pH tăng từ 7.0 → 12.4</div>
+                        </div>
+
+                        <h3 class="text-lg font-bold text-ivory pt-1">3 Điểm Khác Biệt Quan Trọng Cần Lưu Ý</h3>
+                        
+                        <ul class="space-y-3 text-sm text-slate-300">
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-5 h-5 rounded-full bg-[#ff5a36]/20 text-[#fb923c] font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                                <div>
+                                    <strong class="text-ivory">Chìm xuống đáy cốc:</strong> Khác với Kali (0.862 g/cm³) và Natri (0.968 g/cm³) nổi trên mặt nước, Canxi có khối lượng riêng <span class="font-mono text-[#fb923c]">1.55 g/cm³ &gt; 1.0 g/cm³</span> nên chìm ngay xuống đáy cốc, sau đó bọt khí <span class="font-mono text-cyan-300">H₂</span> bám quanh kéo mẩu kim loại nhấp nhô nhẹ.
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-5 h-5 rounded-full bg-pink-500/20 text-pink-300 font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                                <div>
+                                    <strong class="text-ivory">Hóa hồng Phenolphthalein & Không bốc cháy:</strong> Phản ứng tỏa nhiệt làm ấm nước nhưng êm dịu hơn kim loại kiềm nên khí H₂ không tự bốc cháy. Bazơ <span class="font-mono text-pink-300">Ca(OH)₂</span> sinh ra làm chất chỉ thị chuyển màu hồng cánh sen.
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-5 h-5 rounded-full bg-amber-100/20 text-ivory font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                                <div>
+                                    <strong class="text-ivory">Xuất hiện vẩn đục trắng sữa:</strong> Vì <span class="font-mono text-ivory">Ca(OH)₂</span> là bazơ ít tan trong nước (độ tan chỉ ~1.73 g/L ở 20°C), phần dư kết tủa dạng huyền phù mịn tạo nên hiện tượng <strong>nước vôi đục</strong> đặc trưng.
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CHẾ ĐỘ 2: THÍ NGHIỆM THỬ MÀU NGỌN LỬA (FLAME TEST Ca2+) -->
+            <div id="panel-flame-lab" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Khung Canvas Đèn Bunsen & Phổ vạch -->
+                <div class="lg:col-span-7 bg-obsidian border border-[#ff5a36]/30 rounded-3xl p-4 sm:p-6 shadow-2xl flex flex-col justify-between">
+                    <div id="flame-canvas-wrapper" class="w-full aspect-[4/3] max-h-[440px] mx-auto relative">
+                        <canvas id="flameCanvas" class="w-full h-full block rounded-2xl"></canvas>
+                        
+                        <!-- Nhãn bước sóng ngọn lửa trực tiếp -->
+                        <div class="absolute top-3 left-3 bg-slate-900/90 backdrop-blur border border-slate-700/80 rounded-xl px-3.5 py-2 text-xs pointer-events-none">
+                            <div class="text-slate-400">Mẫu thử: <strong id="flame-sample-label" class="text-ivory">Que Platin sạch (Chưa tẩm muối)</strong></div>
+                            <div class="text-slate-300 mt-0.5">Màu ngọn lửa: <strong id="flame-color-label" class="text-cyan-300">Xanh lam nhạt (Đốt khí gas)</strong></div>
+                        </div>
+                    </div>
+
+                    <!-- Thanh điều khiển đèn Bunsen -->
+                    <div class="mt-4 pt-4 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
+                        <button id="toggleWireBtn" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#ff5a36] to-[#fb923c] hover:from-orange-500 hover:to-amber-400 text-white font-bold text-xs sm:text-sm flex items-center gap-2 transition-all shadow-[0_0_20px_rgba(255,90,54,0.4)]">
+                            <i data-lucide="flame" class="w-4 h-4"></i>
+                            <span id="toggleWireBtnText">Đưa que tẩm muối CaCl₂ vào ngọn lửa</span>
+                        </button>
+                        <span class="text-xs font-mono text-slate-400">Vạch phát xạ chính: <strong class="text-[#ff5a36]">622.0 nm</strong> & <strong class="text-[#fb923c]">554.0 nm</strong></span>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Phổ phát xạ vạch & Cơ chế lượng tử -->
+                <div class="lg:col-span-5 bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-5">
+                    <div class="space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#ff5a36]/15 border border-[#ff5a36]/35 text-[#fb923c] text-xs font-mono font-bold">
+                            PHÂN TÍCH QUANG PHỔ PHÁT XẠ NGUYÊN TỬ
+                        </div>
+
+                        <h3 class="text-xl font-bold text-ivory">Tại Sao Ion Ca²⁺ Cho Ngọn Lửa Màu Đỏ Gạch?</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Khi đưa muối Canxi dễ bay hơi (như <span class="font-mono text-ivory">CaCl₂</span>) vào vùng nhiệt độ cao của đèn Bunsen (~1.500 °C), năng lượng nhiệt kích thích các electron hóa trị nhảy lên mức năng lượng cao hơn (trạng thái kích thích).
+                        </p>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Ngay sau đó (~10⁻⁸ giây), các electron này rơi trở về trạng thái cơ bản bền vững và giải phóng năng lượng dưới dạng các <strong class="text-[#ff5a36]">photon ánh sáng có bước sóng đặc trưng vùng đỏ – cam</strong>, tạo nên màu <strong>đỏ gạch / cam đỏ (brick-red)</strong> rực rỡ giúp nhận biết ion <span class="font-mono text-[#fb923c]">Ca²⁺</span> trong hóa phân tích.
+                        </p>
+
+                        <!-- Biểu đồ phổ phát xạ vạch trực quan -->
+                        <div class="bg-obsidian border border-slate-800 rounded-2xl p-4 space-y-2.5">
+                            <div class="flex justify-between text-xs font-mono text-slate-400">
+                                <span>400 nm (Tím)</span>
+                                <span>554 nm (Lục vàng)</span>
+                                <span class="text-[#ff5a36] font-bold">622 nm (Đỏ gạch)</span>
+                                <span>700 nm</span>
+                            </div>
+                            <div class="h-10 w-full rounded-xl bg-slate-950 border border-slate-800 relative overflow-hidden flex items-center">
+                                <!-- Dải phổ nền mờ -->
+                                <div class="absolute inset-0 opacity-20 bg-gradient-to-r from-violet-600 via-blue-500 via-emerald-400 via-amber-400 to-red-600"></div>
+                                <!-- Vạch 422.7 nm (Xanh tím yếu) -->
+                                <div class="absolute left-[12%] top-0 bottom-0 w-0.5 bg-indigo-400/70"></div>
+                                <!-- Vạch 554 nm (Lục vàng trung bình) -->
+                                <div class="absolute left-[52%] top-0 bottom-0 w-1 bg-lime-400 shadow-[0_0_8px_#a3e635]"></div>
+                                <!-- Vạch 616-622 nm (Đỏ gạch mạnh nhất) -->
+                                <div class="absolute left-[74%] top-0 bottom-0 w-2 bg-[#ff5a36] shadow-[0_0_14px_#ff5a36]"></div>
+                                <div class="absolute left-[77%] top-0 bottom-0 w-1.5 bg-[#fb923c] shadow-[0_0_12px_#fb923c]"></div>
+                            </div>
+                            <div class="text-[11px] text-slate-400">
+                                Các dải vạch phát xạ phân tử <span class="font-mono text-slate-200">CaOH</span> ở <strong>554 nm</strong> (lục vàng) và <strong>622 nm</strong> (đỏ cam) hòa trộn tạo nên sắc đỏ gạch ấm đặc trưng.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-3.5 text-xs text-slate-400">
+                        <strong class="text-ivory">Mẹo thực hành:</strong> Nếu nhìn ngọn lửa Canxi qua kính lọc màu xanh coban (Cobalt glass), màu đỏ gạch chuyển sang màu xanh lục nhạt, giúp phân biệt rõ ràng với Stronti (Sr²⁺ - đỏ thẫm) và Natri (Na⁺ - vàng tươi).
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Tính chất Vật lý, Hóa học, Vai trò Sinh học & Bảng đối chiếu -->
+    <section id="tinh-chat-sinh-hoc" class="py-16 bg-slate-900/50 border-y border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+            <!-- Tiêu đề mục -->
+            <div class="text-center max-w-3xl mx-auto">
+                <span class="text-[#fb923c] font-mono text-xs font-bold uppercase tracking-widest">Đặc trưng khoa học & Sự sống</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-ivory mt-1">Tính Chất Lý – Hóa & Vai Trò Sinh Học Cốt Lõi</h2>
+                <p class="text-slate-400 mt-3 text-sm sm:text-base">
+                    Từ cấu trúc tinh thể lập phương tâm diện và chu trình tạo hang động đá vôi kỳ vĩ đến nền tảng sinh lý không thể thiếu của sự sống.
+                </p>
+            </div>
+
+            <!-- 3 Thẻ Tính chất Vật lý, Hóa học & Sinh học -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Thẻ 1: Tính chất vật lý & Cấu trúc mạng FCC -->
+                <div class="bg-obsidian border border-slate-800 rounded-3xl p-6 sm:p-7 hover:border-[#fb923c]/40 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-[#fb923c]/15 border border-[#fb923c]/30 flex items-center justify-center text-[#fb923c] mb-5">
+                            <i data-lucide="box" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-ivory mb-3">Tính Chất Vật Lý & Mạng Tinh Thể</h3>
+                        <ul class="space-y-3 text-sm text-slate-300 leading-relaxed">
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-[#ff5a36] font-bold">•</span>
+                                <span><strong class="text-ivory">Cấu trúc lập phương tâm diện (FCC):</strong> Ở nhiệt độ phòng, nguyên tử Canxi sắp xếp theo mạng tinh thể FCC giúp kim loại có độ dẻo cao, dễ cán mỏng, kéo sợi và gia công cơ khí.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-[#ff5a36] font-bold">•</span>
+                                <span><strong class="text-ivory">Độ cứng & Tỷ trọng:</strong> Cứng hơn Chì nhưng vẫn cắt được bằng dao thép cứng (độ cứng Mohs <span class="font-mono text-[#fb923c]">1.75</span>). Khối lượng riêng <span class="font-mono text-ivory">1.55 g/cm³</span> là nhẹ nhất trong nhóm kim loại kiềm thổ.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-[#ff5a36] font-bold">•</span>
+                                <span><strong class="text-ivory">Dẫn điện tốt:</strong> Dù dẫn điện kém hơn đồng hoặc nhôm theo thể tích, nhưng nếu tính theo khối lượng (tỷ trọng thấp), Canxi dẫn điện tốt hơn cả đồng.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-800/80 text-xs font-mono text-slate-400 flex justify-between">
+                        <span>Mạng tinh thể: FCC</span>
+                        <span class="text-[#fb923c]">Độ cứng Mohs: 1.75</span>
+                    </div>
+                </div>
+
+                <!-- Thẻ 2: Tính chất hóa học & Chu trình thạch nhũ -->
+                <div class="bg-obsidian border border-slate-800 rounded-3xl p-6 sm:p-7 hover:border-[#ff5a36]/40 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-[#ff5a36]/15 border border-[#ff5a36]/30 flex items-center justify-center text-[#ff5a36] mb-5">
+                            <i data-lucide="mountain" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-ivory mb-3">Tính Khử Mạnh & Chu Trình Đá Vôi</h3>
+                        <ul class="space-y-3 text-sm text-slate-300 leading-relaxed">
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-[#ff5a36] font-bold">•</span>
+                                <span><strong class="text-ivory">Hoạt tính hóa học mạnh:</strong> Thế điện cực chuẩn <span class="font-mono text-[#fb923c]">E°(Ca²⁺/Ca) = -2.868 V</span>. Trong không khí, bề mặt phủ lớp màng oxit – nitrua (<span class="font-mono">CaO, Ca₃N₂</span>) bảo vệ. Tác dụng mãnh liệt với axit loãng và phi kim (O₂, Cl₂, S, H₂).</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-[#ff5a36] font-bold">•</span>
+                                <span><strong class="text-ivory">Nhiệt phân đá vôi (900 °C):</strong> <span class="font-mono text-xs text-amber-200 block my-1 bg-slate-900 px-2.5 py-1 rounded">CaCO₃(r) ⇌ CaO(r) + CO₂(k)</span></span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-[#ff5a36] font-bold">•</span>
+                                <span><strong class="text-ivory">Kiến tạo thạch nhũ hang động:</strong> Nước mưa chứa CO₂ hòa tan đá vôi thành <span class="font-mono text-xs text-cyan-300">Ca(HCO₃)₂</span>; khi nhỏ giọt trong hang động, phản ứng nghịch giải phóng CO₂ kết tủa lại <span class="font-mono text-ivory">CaCO₃</span> tạo nên nhũ đá và măng đá kỳ vĩ.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-800/80 text-xs font-mono text-slate-400 flex justify-between">
+                        <span>Số oxy hóa: +2</span>
+                        <span class="text-[#ff5a36]">E° = -2.868 V</span>
+                    </div>
+                </div>
+
+                <!-- Thẻ 3: Vai trò sinh học cốt lõi -->
+                <div class="bg-obsidian border border-slate-800 rounded-3xl p-6 sm:p-7 hover:border-emerald-500/40 transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-5">
+                            <i data-lucide="heart-pulse" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-ivory mb-3">Vai Trò Sinh Học Cốt Lõi</h3>
+                        <ul class="space-y-3 text-sm text-slate-300 leading-relaxed">
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-emerald-400 font-bold">•</span>
+                                <span><strong class="text-ivory">99% ở Xương & Răng:</strong> Khoảng 1–1.2 kg Canxi trong cơ thể người trưởng thành kết tinh dưới dạng khoáng chất <strong class="text-amber-200">Hydroxyapatite</strong> (<span class="font-mono text-xs">Ca₁₀(PO₄)₆(OH)₂</span>), tạo độ cứng chịu lực cho bộ xương và men răng.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-emerald-400 font-bold">•</span>
+                                <span><strong class="text-ivory">1% Ion Ca²⁺ nội/ngoại bào:</strong> Đóng vai trò là "chất truyền tin thứ hai" (second messenger) điều khiển sự giải phóng chất dẫn truyền thần kinh tại synap.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-emerald-400 font-bold">•</span>
+                                <span><strong class="text-ivory">Co cơ & Đông máu:</strong> Ion Ca²⁺ gắn vào protein Troponin kích hoạt sợi cơ co rút (bao gồm cả cơ tim) và là yếu tố đông máu số IV không thể thiếu.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-800/80 text-xs font-mono text-slate-400 flex justify-between">
+                        <span>Xương/Răng: 99%</span>
+                        <span class="text-emerald-400">Huyết tương: ~2.2–2.6 mmol/L</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bảng đối chiếu so sánh trực quan giữa Canxi (Ca), Kali (K) và Magie (Mg) -->
+            <div>
+                <div class="max-w-3xl mb-6">
+                    <span class="text-[#ff5a36] font-mono text-xs font-bold uppercase tracking-widest">Đối chiếu tuần hoàn</span>
+                    <h3 class="text-2xl sm:text-3xl font-bold text-ivory mt-1">So Sánh Trực Quan: Canxi (Ca) vs Kali (K) & Magie (Mg)</h3>
+                    <p class="text-slate-400 mt-2 text-sm">
+                        Đặt Canxi cạnh người hàng xóm cùng chu kỳ 4 là <strong>Kali (Nhóm IA)</strong> và nguyên tố cùng nhóm <strong>Magie (Nhóm IIA)</strong> để thấy rõ quy luật biến đổi tính chất kim loại.
+                    </p>
+                </div>
+
+                <div class="overflow-x-auto bg-obsidian border border-slate-800 rounded-3xl shadow-xl">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-slate-800 bg-slate-900/90 text-xs sm:text-sm uppercase tracking-wider">
+                                <th class="py-4 px-5 text-slate-400 font-semibold">Tiêu chí đối chiếu</th>
+                                <th class="py-4 px-5 text-[#ff5a36] font-bold bg-[#ff5a36]/5">
+                                    <span class="inline-flex items-center gap-2">
+                                        <span class="px-2 py-0.5 rounded bg-[#ff5a36]/20 border border-[#ff5a36]/40 font-mono">20 Ca</span>
+                                        Canxi (Nhóm IIA)
+                                    </span>
+                                </th>
+                                <th class="py-4 px-5 text-purple-300 font-bold">
+                                    <span class="inline-flex items-center gap-2">
+                                        <span class="px-2 py-0.5 rounded bg-purple-500/20 border border-purple-500/40 font-mono">19 K</span>
+                                        Kali (Nhóm IA)
+                                    </span>
+                                </th>
+                                <th class="py-4 px-5 text-cyan-300 font-bold">
+                                    <span class="inline-flex items-center gap-2">
+                                        <span class="px-2 py-0.5 rounded bg-cyan-500/20 border border-cyan-500/40 font-mono">12 Mg</span>
+                                        Magie (Nhóm IIA)
+                                    </span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800/80 text-sm">
+                            <tr class="hover:bg-slate-900/60 transition-colors">
+                                <td class="py-3.5 px-5 font-medium text-slate-300">Cấu hình electron & Hóa trị</td>
+                                <td class="py-3.5 px-5 font-mono text-[#fb923c] font-semibold bg-[#ff5a36]/5">[Ar] 4s² • Ion Ca²⁺</td>
+                                <td class="py-3.5 px-5 font-mono text-slate-300">[Ar] 4s¹ • Ion K⁺</td>
+                                <td class="py-3.5 px-5 font-mono text-slate-300">[Ne] 3s² • Ion Mg²⁺</td>
+                            </tr>
+                            <tr class="hover:bg-slate-900/60 transition-colors">
+                                <td class="py-3.5 px-5 font-medium text-slate-300">Độ cứng (Thang Mohs)</td>
+                                <td class="py-3.5 px-5 font-mono text-ivory bg-[#ff5a36]/5">1.75 (Tương đối mềm, cắt được bằng dao cứng)</td>
+                                <td class="py-3.5 px-5 font-mono text-slate-300">0.40 (Rất mềm như sáp, cắt dễ dàng)</td>
+                                <td class="py-3.5 px-5 font-mono text-slate-300">2.50 (Cứng và bền cơ học hơn Ca)</td>
+                            </tr>
+                            <tr class="hover:bg-slate-900/60 transition-colors">
+                                <td class="py-3.5 px-5 font-medium text-slate-300">Khối lượng riêng (20°C)</td>
+                                <td class="py-3.5 px-5 font-mono text-[#fb923c] font-semibold bg-[#ff5a36]/5">1.55 g/cm³ (Chìm trong nước)</td>
+                                <td class="py-3.5 px-5 font-mono text-slate-300">0.862 g/cm³ (Nổi trên mặt nước)</td>
+                                <td class="py-3.5 px-5 font-mono text-slate-300">1.738 g/cm³ (Chìm trong nước)</td>
+                            </tr>
+                            <tr class="hover:bg-slate-900/60 transition-colors">
+                                <td class="py-3.5 px-5 font-medium text-slate-300">Nhiệt độ nóng chảy</td>
+                                <td class="py-3.5 px-5 font-mono text-ivory bg-[#ff5a36]/5">842 °C</td>
+                                <td class="py-3.5 px-5 font-mono text-slate-300">63.5 °C</td>
+                                <td class="py-3.5 px-5 font-mono text-slate-300">650 °C</td>
+                            </tr>
+                            <tr class="hover:bg-slate-900/60 transition-colors">
+                                <td class="py-3.5 px-5 font-medium text-slate-300">Mức độ phản ứng với nước</td>
+                                <td class="py-3.5 px-5 text-slate-200 bg-[#ff5a36]/5">Phản ứng <strong>nhanh ở nhiệt độ thường</strong>, sủi bọt H₂ mạnh, tạo vẩn đục trắng Ca(OH)₂, không tự cháy</td>
+                                <td class="py-3.5 px-5 text-slate-300">Phản ứng <strong>cực kỳ mãnh liệt</strong> ở nhiệt độ thường, bốc cháy ngay lập tức với ngọn lửa tím</td>
+                                <td class="py-3.5 px-5 text-slate-300">Hầu như <strong>không phản ứng với nước lạnh</strong>; chỉ phản ứng chậm với nước nóng hoặc hơi nước</td>
+                            </tr>
+                            <tr class="hover:bg-slate-900/60 transition-colors">
+                                <td class="py-3.5 px-5 font-medium text-slate-300">Màu ngọn lửa thử (Flame test)</td>
+                                <td class="py-3.5 px-5 font-bold text-[#ff5a36] bg-[#ff5a36]/5">Đỏ gạch / Cam đỏ (~622 nm)</td>
+                                <td class="py-3.5 px-5 font-semibold text-purple-300">Tím hoa cà (~766.5 nm)</td>
+                                <td class="py-3.5 px-5 font-semibold text-slate-200">Không màu (Cháy sáng trắng chói chứa tia UV)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Ứng dụng Công nghiệp, Y tế & Khoáng vật -->
+    <section id="ung-dung" class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="text-[#ff5a36] font-mono text-xs font-bold uppercase tracking-widest">Kiến tạo văn minh & Sức khỏe</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-ivory mt-1">Ứng Dụng Công Nghiệp, Y Tế & Khoa Học</h2>
+                </div>
+                <p class="text-slate-400 text-sm max-w-md">
+                    Từ những công trình bê tông hiện đại, lò luyện thép tinh khiết đến viên thuốc bổ sung xương khớp và phương pháp định tuổi hóa thạch cổ đại.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Ứng dụng 1: Xây dựng & Vật liệu kiến trúc -->
+                <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-8 flex items-start gap-5 hover:border-[#fb923c]/45 transition-colors">
+                    <div class="w-12 h-12 rounded-2xl bg-[#fb923c]/15 border border-[#fb923c]/30 flex items-center justify-center text-[#fb923c] shrink-0">
+                        <i data-lucide="building-2" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <h3 class="text-xl font-bold text-ivory">Xây dựng & Vật liệu kết dính</h3>
+                            <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-[#fb923c]/15 text-[#fb923c]">Công nghiệp</span>
+                        </div>
+                        <p class="text-sm text-slate-300 leading-relaxed mt-2">
+                            Đá vôi (<span class="font-mono text-ivory">CaCO₃</span>) và vôi sống (<span class="font-mono text-ivory">CaO</span>) là nguyên liệu cốt lõi sản xuất <strong class="text-ivory">xi măng Portland</strong>, vữa xây dựng và thủy tinh. Thạch cao (<span class="font-mono text-ivory">CaSO₄·2H₂O</span>) sau khi nung thành <span class="font-mono">CaSO₄·½H₂O</span> dùng làm trần thạch cao, khuôn đúc mỹ nghệ và bột bó chỉnh hình y tế.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Ứng dụng 2: Luyện kim & Khử tạp chất -->
+                <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-8 flex items-start gap-5 hover:border-[#ff5a36]/45 transition-colors">
+                    <div class="w-12 h-12 rounded-2xl bg-[#ff5a36]/15 border border-[#ff5a36]/30 flex items-center justify-center text-[#ff5a36] shrink-0">
+                        <i data-lucide="anvil" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <h3 class="text-xl font-bold text-ivory">Luyện kim & Chất khử oxy – lưu huỳnh</h3>
+                            <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-[#ff5a36]/15 text-[#ff5a36]">Luyện kim</span>
+                        </div>
+                        <p class="text-sm text-slate-300 leading-relaxed mt-2">
+                            Kim loại Canxi tinh khiết có ái lực cực mạnh với oxy và lưu huỳnh, được đưa vào lò luyện thép để khử tạp chất giúp thép dẻo dai hơn. Ngoài ra, Canxi đóng vai trò chất khử nhiệt luyện để điều chế các kim loại hiếm như Urani (U), Thori (Th), Zirconi (Zr) và hợp kim chì – canxi làm lưới ắc quy miễn bảo dưỡng.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Ứng dụng 3: Y học, Dinh dưỡng & Nông nghiệp -->
+                <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-8 flex items-start gap-5 hover:border-emerald-500/45 transition-colors">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+                        <i data-lucide="pill" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <h3 class="text-xl font-bold text-ivory">Y tế, Dinh dưỡng & Cải tạo đất</h3>
+                            <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">Sức khỏe</span>
+                        </div>
+                        <p class="text-sm text-slate-300 leading-relaxed mt-2">
+                            <strong class="text-ivory">Canxi cacbonat (<span class="font-mono">CaCO₃</span>)</strong> và <strong class="text-ivory">Canxi citrat</strong> là dược phẩm bổ sung phòng chống loãng xương, còi xương, đồng thời làm thuốc kháng axit trung hòa dịch vị dạ dày (antacid). Trong nông nghiệp, vôi bột (<span class="font-mono">Ca(OH)₂ / CaCO₃</span>) dùng để khử chua đất phèn và cung cấp dinh dưỡng trung lượng cho cây trồng.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Ứng dụng 4: Khoa học cổ đại (Đồng vị 41Ca) -->
+                <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-8 flex items-start gap-5 hover:border-amber-300/45 transition-colors">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-amber-300 shrink-0">
+                        <i data-lucide="bone" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <h3 class="text-xl font-bold text-ivory">Định tuổi xương hóa thạch (<sup>41</sup>Ca)</h3>
+                            <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-amber-400/15 text-amber-200">Khảo cổ học</span>
+                        </div>
+                        <p class="text-sm text-slate-300 leading-relaxed mt-2">
+                            Đồng vị phóng xạ vết <strong class="text-amber-200 font-mono">⁴¹Ca</strong> (chu kỳ bán rã <span class="font-mono text-ivory">99.400 năm</span>) được hình thành từ sự bắn phá của tia vũ trụ lên ⁴⁰Ca ở lớp đất bề mặt. Đo hàm lượng ⁴¹Ca trong xương hóa thạch bằng khối phổ gia tốc (AMS) cho phép xác định niên đại di chỉ khảo cổ từ <span class="font-mono text-[#fb923c]">50.000 đến 1.000.000 năm</span> — vượt xa giới hạn của phương pháp Carbon-14.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-obsidian border-t border-slate-800/80 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+            <div class="flex items-center gap-2.5">
+                <span class="px-2.5 py-0.5 rounded bg-[#ff5a36]/20 border border-[#ff5a36]/40 font-mono font-bold text-[#fb923c] text-xs">20 Ca</span>
+                <span>Tài liệu khoa học tương tác về Nguyên tố Canxi (Calcium)</span>
+            </div>
+            <div class="text-xs text-slate-500">
+                Dữ liệu chuẩn IUPAC • Mô phỏng Bohr 2D & Phòng thí nghiệm HTML5 Canvas
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript điều khiển giao diện & 3 Hệ thống mô phỏng HTML5 Canvas -->
+    <script>
+        // Khởi tạo biểu tượng Lucide
+        lucide.createIcons();
+
+        // Điều khiển Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // ============================================================
+        // PHẦN 1: MÔ PHỎNG NGUYÊN TỬ BOHR 2D (40Ca) & ION HÓA Ca2+
+        // ============================================================
+        const atomCanvas = document.getElementById('atomCanvas');
+        const atomCtx = atomCanvas.getContext('2d');
+        const atomWrapper = document.getElementById('atom-canvas-wrapper');
+
+        const shellsData = [
+            {
+                name: 'Lớp K (n=1)',
+                electrons: 2,
+                subshells: '1s²',
+                color: '#38bdf8',
+                speed: 1.55,
+                role: 'Lớp vỏ trong cùng gồm 2 electron 1s² chịu lực hút tĩnh điện cực lớn từ hạt nhân (+20), hoàn toàn trơ về mặt hóa học.'
+            },
+            {
+                name: 'Lớp L (n=2)',
+                electrons: 8,
+                subshells: '2s² 2p⁶',
+                color: '#34d399',
+                speed: -1.15,
+                role: 'Lớp vỏ bão hòa 8 electron tạo thành lõi bền vững, tham gia chắn một phần điện tích hạt nhân.'
+            },
+            {
+                name: 'Lớp M (n=3)',
+                electrons: 8,
+                subshells: '3s² 3p⁶',
+                color: '#fbbf24',
+                speed: 0.85,
+                role: 'Đạt cấu hình bão hòa khí hiếm Argon ([Ar]) với 8 electron. Khi Canxi nhường 2 electron lớp N, lớp M trở thành lớp vỏ ngoài cùng bền vững của cation Ca²⁺.'
+            },
+            {
+                name: 'Lớp N (n=4 • Hóa trị)',
+                electrons: 2,
+                subshells: '4s² (2e⁻ hóa trị)',
+                color: '#ff5a36',
+                speed: 0.62,
+                role: 'Hai electron ở lớp ngoài cùng 4s² có năng lượng ion hóa thấp (IE₁ = 589.8 kJ/mol, IE₂ = 1145.4 kJ/mol). Canxi dễ dàng nhường đồng thời cả 2 electron này để trở thành cation Ca²⁺ có cấu hình khí hiếm Argon ([Ar]) siêu bền.'
+            }
+        ];
+
+        let isAtomPlaying = true;
+        let atomSpeedMultiplier = 1.0;
+        let selectedShellIndex = -1;
+        let lastAtomTime = 0;
+        let shellAngles = [0.3, 1.7, 2.9, 0.0];
+
+        // Trạng thái mô phỏng ion hóa Ca -> Ca2+ + 2e-
+        let isIonized = false;
+        let ionizationProgress = 0;
+        let photonWaveRadius = 0;
+        let photonWaveAlpha = 0;
+
+        // Khởi tạo hạt nhân 40Ca (20 proton cam đỏ, 20 neutron trắng ngà/xám)
+        const nucleons = [];
+        for (let i = 0; i < 40; i++) {
+            const r = Math.sqrt(i / 40) * 15;
+            const theta = i * 2.39996;
+            nucleons.push({
+                x: Math.cos(theta) * r,
+                y: Math.sin(theta) * r,
+                isProton: i % 2 === 0
+            });
+        }
+
+        const shellListContainer = document.getElementById('shell-list');
+        const shellChemRole = document.getElementById('shell-chem-role');
+        const atomStatusTitle = document.getElementById('atom-status-title');
+        const atomStatusDesc = document.getElementById('atom-status-desc');
+        const ionizeBtn = document.getElementById('ionizeBtn');
+        const ionizeBtnText = document.getElementById('ionizeBtnText');
+
+        function renderShellButtons() {
+            shellListContainer.innerHTML = '';
+            shellsData.forEach((shell, idx) => {
+                const isSelected = selectedShellIndex === idx;
+                const isValenceEmpty = idx === 3 && isIonized;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border text-left transition-all ${
+                    isSelected 
+                        ? 'bg-slate-800 border-[#ff5a36] shadow-md' 
+                        : 'bg-slate-900/70 border-slate-800 hover:border-slate-700 hover:bg-slate-900'
+                }`;
+                
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="w-3 h-3 rounded-full shrink-0" style="background-color: ${shell.color}; box-shadow: 0 0 8px ${shell.color}"></span>
+                        <div>
+                            <div class="text-xs sm:text-sm font-bold text-ivory">${shell.name}</div>
+                            <div class="text-[11px] font-mono text-slate-400">${shell.subshells}</div>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <span class="font-mono text-xs sm:text-sm font-bold px-2.5 py-0.5 rounded-lg bg-obsidian ${isValenceEmpty ? 'text-slate-500 line-through' : 'text-[#fb923c]'} border border-slate-800">
+                            ${isValenceEmpty ? '0 e⁻' : shell.electrons + ' e⁻'}
+                        </span>
+                    </div>
+                `;
+
+                btn.addEventListener('click', () => {
+                    selectShell(selectedShellIndex === idx ? -1 : idx);
+                });
+
+                shellListContainer.appendChild(btn);
+            });
+        }
+
+        function selectShell(idx) {
+            selectedShellIndex = idx;
+            renderShellButtons();
+            if (idx === -1) {
+                shellChemRole.innerHTML = `<strong class="text-[#fb923c] block mb-1">Vai trò hóa trị 2+ đặc trưng:</strong>${shellsData[3].role}`;
+            } else {
+                const s = shellsData[idx];
+                shellChemRole.innerHTML = `<strong class="text-[#fb923c] block mb-1">${s.name} (${s.subshells}):</strong>${s.role}`;
+            }
+        }
+
+        function updateAtomHeaderStatus() {
+            if (isIonized) {
+                atomStatusTitle.textContent = 'Cation Canxi Ca²⁺ (20 p⁺, 18 e⁻) + 2 e⁻ tự do';
+                atomStatusDesc.textContent = 'Đạt cấu hình khí hiếm [Ar] (2, 8, 8) • Phát xạ photon đỏ gạch (~622 nm)';
+                ionizeBtnText.textContent = 'Khôi phục nguyên tử Ca trung hòa';
+            } else {
+                atomStatusTitle.textContent = 'Nguyên tử trung hòa ⁴⁰Ca (20 p⁺, 20 e⁻)';
+                atomStatusDesc.textContent = 'Lớp N (4s²) có 2 electron hóa trị dễ nhường tạo ion Ca²⁺';
+                ionizeBtnText.textContent = 'Ion hóa (Ca → Ca²⁺ + 2e⁻)';
+            }
+        }
+
+        ionizeBtn.addEventListener('click', () => {
+            isIonized = !isIonized;
+            if (isIonized) {
+                ionizationProgress = 0.01;
+                photonWaveRadius = 26;
+                photonWaveAlpha = 0.98;
+            } else {
+                ionizationProgress = 0;
+            }
+            updateAtomHeaderStatus();
+            renderShellButtons();
+        });
+
+        function resizeAtomCanvas() {
+            const rect = atomWrapper.getBoundingClientRect();
+            const dpr = window.devicePixelRatio || 1;
+            atomCanvas.width = rect.width * dpr;
+            atomCanvas.height = rect.height * dpr;
+            atomCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function drawAtom(timestamp) {
+            if (!lastAtomTime) lastAtomTime = timestamp;
+            const dt = (timestamp - lastAtomTime) / 1000;
+            lastAtomTime = timestamp;
+
+            const width = atomWrapper.clientWidth;
+            const height = atomWrapper.clientHeight;
+            const cx = width / 2;
+            const cy = height / 2;
+            const maxRadius = Math.min(cx, cy) - 24;
+            const innerStart = Math.max(30, maxRadius * 0.22);
+            const ringStep = (maxRadius - innerStart) / (shellsData.length - 1);
+
+            atomCtx.clearRect(0, 0, width, height);
+
+            // Lưới tọa độ khoa học mờ
+            atomCtx.strokeStyle = 'rgba(255, 90, 54, 0.07)';
+            atomCtx.lineWidth = 1;
+            atomCtx.beginPath();
+            atomCtx.moveTo(cx, 12);
+            atomCtx.lineTo(cx, height - 12);
+            atomCtx.moveTo(12, cy);
+            atomCtx.lineTo(width - 12, cy);
+            atomCtx.stroke();
+
+            if (isAtomPlaying) {
+                shellsData.forEach((shell, i) => {
+                    shellAngles[i] += shell.speed * atomSpeedMultiplier * dt;
+                });
+            }
+
+            // Cập nhật hiệu ứng tách 2 electron và sóng photon cam đỏ
+            if (isIonized && ionizationProgress < 1) {
+                ionizationProgress = Math.min(1, ionizationProgress + dt * 1.35);
+            }
+            if (photonWaveAlpha > 0) {
+                photonWaveRadius += dt * 195;
+                photonWaveAlpha = Math.max(0, photonWaveAlpha - dt * 0.72);
+
+                atomCtx.beginPath();
+                atomCtx.arc(cx, cy, photonWaveRadius, 0, Math.PI * 2);
+                atomCtx.strokeStyle = `rgba(255, 90, 54, ${photonWaveAlpha})`;
+                atomCtx.lineWidth = 4.5;
+                atomCtx.stroke();
+            }
+
+            // Vẽ 4 lớp vỏ electron
+            shellsData.forEach((shell, idx) => {
+                const radius = innerStart + idx * ringStep;
+                const isDimmed = selectedShellIndex !== -1 && selectedShellIndex !== idx;
+                const isHighlighted = selectedShellIndex === idx;
+
+                atomCtx.save();
+                atomCtx.beginPath();
+                if (idx === 3 && isIonized) {
+                    atomCtx.setLineDash([5, 5]);
+                }
+                atomCtx.arc(cx, cy, radius, 0, Math.PI * 2);
+                atomCtx.strokeStyle = isHighlighted
+                    ? shell.color
+                    : (idx === 3 && isIonized
+                        ? 'rgba(255, 90, 54, 0.2)'
+                        : (isDimmed ? 'rgba(148, 163, 184, 0.14)' : 'rgba(251, 146, 60, 0.26)'));
+                atomCtx.lineWidth = isHighlighted ? 2.4 : 1.3;
+                atomCtx.stroke();
+                atomCtx.restore();
+
+                const count = shell.electrons;
+                for (let e = 0; e < count; e++) {
+                    const theta = shellAngles[idx] + (e * Math.PI * 2) / count;
+                    let currentR = radius;
+                    let alpha = isDimmed ? 0.25 : 1;
+
+                    // 2 electron hóa trị 4s2 bay ra ngoài khi ion hóa
+                    if (idx === 3 && isIonized) {
+                        currentR = radius + ionizationProgress * 95;
+                        alpha = Math.max(0, 1 - ionizationProgress * 0.9);
+                    }
+
+                    const ex = cx + Math.cos(theta) * currentR;
+                    const ey = cy + Math.sin(theta) * currentR;
+                    const eSize = idx === 3 ? 5.2 : 3.6;
+
+                    if (alpha > 0.02) {
+                        atomCtx.save();
+                        atomCtx.globalAlpha = alpha;
+                        atomCtx.beginPath();
+                        atomCtx.arc(ex, ey, isHighlighted ? eSize + 1 : eSize, 0, Math.PI * 2);
+                        atomCtx.fillStyle = shell.color;
+                        atomCtx.fill();
+
+                        if (idx === 3) {
+                            atomCtx.beginPath();
+                            atomCtx.arc(ex, ey, eSize + 5, 0, Math.PI * 2);
+                            atomCtx.fillStyle = 'rgba(255, 90, 54, 0.34)';
+                            atomCtx.fill();
+                        }
+                        atomCtx.restore();
+                    }
+                }
+            });
+
+            // Hào quang hạt nhân
+            const nucGlow = atomCtx.createRadialGradient(cx, cy, 2, cx, cy, 26);
+            nucGlow.addColorStop(0, 'rgba(255, 90, 54, 0.7)');
+            nucGlow.addColorStop(0.6, 'rgba(251, 146, 60, 0.28)');
+            nucGlow.addColorStop(1, 'rgba(9, 13, 22, 0)');
+            atomCtx.beginPath();
+            atomCtx.arc(cx, cy, 26, 0, Math.PI * 2);
+            atomCtx.fillStyle = nucGlow;
+            atomCtx.fill();
+
+            // Vẽ 20 Proton & 20 Neutron
+            nucleons.forEach(n => {
+                atomCtx.beginPath();
+                atomCtx.arc(cx + n.x * 0.9, cy + n.y * 0.9, 3.1, 0, Math.PI * 2);
+                atomCtx.fillStyle = n.isProton ? '#ff5a36' : '#e2e8f0';
+                atomCtx.fill();
+            });
+
+            atomCtx.fillStyle = '#ffffff';
+            atomCtx.font = 'bold 10.5px "JetBrains Mono", monospace';
+            atomCtx.textAlign = 'center';
+            atomCtx.textBaseline = 'middle';
+            atomCtx.fillText(isIonized ? 'Ca²⁺' : 'Ca', cx, cy);
+
+            requestAnimationFrame(drawAtom);
+        }
+
+        atomCanvas.addEventListener('click', (e) => {
+            const rect = atomCanvas.getBoundingClientRect();
+            const dist = Math.hypot((e.clientX - rect.left) - rect.width / 2, (e.clientY - rect.top) - rect.height / 2);
+            const maxRadius = Math.min(rect.width / 2, rect.height / 2) - 24;
+            const innerStart = Math.max(30, maxRadius * 0.22);
+            const ringStep = (maxRadius - innerStart) / (shellsData.length - 1);
+
+            let closestIdx = -1;
+            let minDiff = 18;
+            shellsData.forEach((_, idx) => {
+                const diff = Math.abs(dist - (innerStart + idx * ringStep));
+                if (diff < minDiff) {
+                    minDiff = diff;
+                    closestIdx = idx;
+                }
+            });
+
+            selectShell(closestIdx === selectedShellIndex ? -1 : closestIdx);
+        });
+
+        const toggleAtomAnimBtn = document.getElementById('toggleAtomAnimBtn');
+        const resetShellSelectBtn = document.getElementById('resetShellSelectBtn');
+        const atomSpeedRange = document.getElementById('atomSpeedRange');
+        const atomSpeedValue = document.getElementById('atomSpeedValue');
+
+        toggleAtomAnimBtn.addEventListener('click', () => {
+            isAtomPlaying = !isAtomPlaying;
+            toggleAtomAnimBtn.innerHTML = isAtomPlaying
+                ? `<i data-lucide="pause" class="w-4 h-4"></i><span>Tạm dừng</span>`
+                : `<i data-lucide="play" class="w-4 h-4"></i><span>Tiếp tục</span>`;
+            lucide.createIcons();
+        });
+
+        resetShellSelectBtn.addEventListener('click', () => selectShell(-1));
+
+        atomSpeedRange.addEventListener('input', (e) => {
+            atomSpeedMultiplier = parseFloat(e.target.value);
+            atomSpeedValue.textContent = atomSpeedMultiplier.toFixed(1) + 'x';
+        });
+
+        // ============================================================
+        // PHẦN 2: CHUYỂN ĐỔI 2 CHẾ ĐỘ PHÒNG THÍ NGHIỆM ẢO 2D
+        // ============================================================
+        const modeWaterBtn = document.getElementById('modeWaterBtn');
+        const modeFlameBtn = document.getElementById('modeFlameBtn');
+        const panelWaterLab = document.getElementById('panel-water-lab');
+        const panelFlameLab = document.getElementById('panel-flame-lab');
+
+        modeWaterBtn.addEventListener('click', () => {
+            panelWaterLab.classList.remove('hidden');
+            panelFlameLab.classList.add('hidden');
+            modeWaterBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-[#ff5a36] to-[#fb923c] text-white shadow-md transition-all flex items-center gap-2';
+            modeFlameBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-400 hover:text-ivory transition-all flex items-center gap-2';
+            resizeWaterCanvas();
+        });
+
+        modeFlameBtn.addEventListener('click', () => {
+            panelFlameLab.classList.remove('hidden');
+            panelWaterLab.classList.add('hidden');
+            modeFlameBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-[#ff5a36] to-[#fb923c] text-white shadow-md transition-all flex items-center gap-2';
+            modeWaterBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-400 hover:text-ivory transition-all flex items-center gap-2';
+            resizeFlameCanvas();
+        });
+
+        // ============================================================
+        // CHẾ ĐỘ 1: PHẢN ỨNG CANXI VỚI NƯỚC (Ca + 2H2O -> Ca(OH)2 + H2)
+        // ============================================================
+        const waterCanvas = document.getElementById('waterCanvas');
+        const waterCtx = waterCanvas.getContext('2d');
+        const waterWrapper = document.getElementById('water-canvas-wrapper');
+
+        const dropCalciumBtn = document.getElementById('dropCalciumBtn');
+        const resetWaterLabBtn = document.getElementById('resetWaterLabBtn');
+        const caMassBtns = document.querySelectorAll('.ca-mass-btn');
+        const waterPhReadout = document.getElementById('water-ph-readout');
+        const waterTempReadout = document.getElementById('water-temp-readout');
+        const waterStateReadout = document.getElementById('water-state-readout');
+
+        let selectedCaMass = '1.0';
+        const caMassConfig = {
+            '0.5': { initialMass: 45,  radius: 11, rate: 7.5,  maxPh: 12.1, maxTemp: 31.5, turbidityMax: 0.45 },
+            '1.0': { initialMass: 75,  radius: 15, rate: 9.0,  maxPh: 12.4, maxTemp: 38.0, turbidityMax: 0.72 },
+            '2.0': { initialMass: 115, radius: 19, rate: 10.5, maxPh: 12.6, maxTemp: 47.5, turbidityMax: 0.92 }
+        };
+
+        let waterLabState = 'idle'; // idle | sinking | reacting | finished
+        let caPiece = { x: 0, y: 42, vy: 0, mass: 75, maxMass: 75, radius: 15, bobPhase: 0 };
+        let solutionProgress = 0; // 0 -> 1 (tăng hồng Phenolphthalein & vẩn đục trắng Ca(OH)2)
+        let h2Bubbles = [];
+        let precipitateParticles = [];
+        let lastWaterTime = 0;
+
+        function resetWaterLab() {
+            waterLabState = 'idle';
+            const cfg = caMassConfig[selectedCaMass];
+            const w = waterWrapper.clientWidth || 500;
+            caPiece = {
+                x: w / 2,
+                y: 42,
+                vy: 0,
+                mass: cfg.initialMass,
+                maxMass: cfg.initialMass,
+                radius: cfg.radius,
+                bobPhase: 0
+            };
+            solutionProgress = 0;
+            h2Bubbles = [];
+            precipitateParticles = [];
+
+            waterPhReadout.textContent = '7.0';
+            waterPhReadout.className = 'font-mono text-cyan-300';
+            waterTempReadout.textContent = '25.0 °C';
+            waterStateReadout.textContent = 'Sẵn sàng thả mẩu Canxi';
+            waterStateReadout.className = 'text-ivory';
+
+            dropCalciumBtn.disabled = false;
+            dropCalciumBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        }
+
+        caMassBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                selectedCaMass = btn.getAttribute('data-mass');
+                caMassBtns.forEach(b => {
+                    b.className = 'ca-mass-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-colors';
+                });
+                btn.className = 'ca-mass-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#ff5a36] text-white transition-colors';
+                resetWaterLab();
+            });
+        });
+
+        dropCalciumBtn.addEventListener('click', () => {
+            if (waterLabState === 'idle') {
+                waterLabState = 'sinking';
+                caPiece.vy = 150;
+                waterStateReadout.textContent = 'Đang thả mẩu Canxi vào nước...';
+                dropCalciumBtn.disabled = true;
+                dropCalciumBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            }
+        });
+
+        resetWaterLabBtn.addEventListener('click', resetWaterLab);
+
+        function resizeWaterCanvas() {
+            const rect = waterWrapper.getBoundingClientRect();
+            if (rect.width === 0) return;
+            const dpr = window.devicePixelRatio || 1;
+            waterCanvas.width = rect.width * dpr;
+            waterCanvas.height = rect.height * dpr;
+            waterCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            if (waterLabState === 'idle') {
+                caPiece.x = rect.width / 2;
+            }
+        }
+
+        function drawWaterLab(timestamp) {
+            if (!lastWaterTime) lastWaterTime = timestamp;
+            const dt = Math.min(0.05, (timestamp - lastWaterTime) / 1000);
+            lastWaterTime = timestamp;
+
+            if (!panelWaterLab.classList.contains('hidden')) {
+                const width = waterWrapper.clientWidth;
+                const height = waterWrapper.clientHeight;
+                waterCtx.clearRect(0, 0, width, height);
+
+                const beakerW = Math.min(width * 0.72, 380);
+                const beakerH = height * 0.66;
+                const beakerX = (width - beakerW) / 2;
+                const beakerY = height * 0.25;
+                const waterLevelY = beakerY + beakerH * 0.34;
+                const waterBottomY = beakerY + beakerH - 8;
+
+                const cfg = caMassConfig[selectedCaMass];
+
+                // Cập nhật vật lý chìm xuống đáy & sủi bọt khí H2
+                if (waterLabState === 'sinking') {
+                    caPiece.vy += 380 * dt;
+                    // Khi chạm mặt nước, giảm tốc nhẹ do lực cản chất lỏng nhưng vẫn chìm vì 1.55 > 1.0
+                    if (caPiece.y > waterLevelY) {
+                        caPiece.vy *= 0.94;
+                    }
+                    caPiece.y += caPiece.vy * dt;
+
+                    const bottomStop = waterBottomY - caPiece.radius - 2;
+                    if (caPiece.y >= bottomStop) {
+                        caPiece.y = bottomStop;
+                        caPiece.vy = 0;
+                        waterLabState = 'reacting';
+                        waterStateReadout.textContent = 'Đang sủi bọt H₂ & tạo nước vôi đục Ca(OH)₂';
+                        waterStateReadout.className = 'text-pink-300';
+                    }
+                } else if (waterLabState === 'reacting') {
+                    // Bọt khí H2 bám quanh kéo mẩu Canxi nhấp nhô nhẹ ở vùng đáy cốc
+                    caPiece.bobPhase += dt * 5.2;
+                    const bobOffset = Math.abs(Math.sin(caPiece.bobPhase)) * 18;
+                    caPiece.y = (waterBottomY - caPiece.radius - 2) - bobOffset;
+                    caPiece.x = width / 2 + Math.cos(caPiece.bobPhase * 0.7) * 24;
+
+                    // Tiêu thụ dần mẩu Canxi
+                    caPiece.mass = Math.max(0, caPiece.mass - cfg.rate * dt);
+                    const ratio = caPiece.mass / caPiece.maxMass;
+                    caPiece.radius = Math.max(3, cfg.radius * Math.sqrt(ratio));
+
+                    // Tăng độ pH, nhiệt độ & độ đục sữa Ca(OH)2
+                    solutionProgress = Math.min(1, solutionProgress + 0.14 * dt);
+                    const curPh = (7.0 + solutionProgress * (cfg.maxPh - 7.0)).toFixed(1);
+                    const curTemp = (25.0 + solutionProgress * (cfg.maxTemp - 25.0)).toFixed(1);
+
+                    waterPhReadout.textContent = `${curPh} (Kiềm mạnh)`;
+                    waterPhReadout.className = 'font-mono text-pink-400';
+                    waterTempReadout.textContent = `${curTemp} °C`;
+
+                    // Sinh bọt khí H2 dày đặc từ bề mặt mẩu Canxi bay lên mặt thoáng
+                    for (let i = 0; i < 4; i++) {
+                        h2Bubbles.push({
+                            x: caPiece.x + (Math.random() - 0.5) * caPiece.radius * 2.1,
+                            y: caPiece.y + (Math.random() - 0.5) * caPiece.radius,
+                            vx: (Math.random() - 0.5) * 18,
+                            vy: -65 - Math.random() * 55,
+                            r: 1.8 + Math.random() * 3.2,
+                            alpha: 0.9
+                        });
+                    }
+
+                    // Sinh các hạt vẩn đục trắng sữa Ca(OH)2 lơ lửng trong dung dịch
+                    if (precipitateParticles.length < 140) {
+                        precipitateParticles.push({
+                            x: caPiece.x + (Math.random() - 0.5) * 40,
+                            y: caPiece.y - Math.random() * 15,
+                            vx: (Math.random() - 0.5) * 28,
+                            vy: -12 - Math.random() * 20,
+                            r: 1.5 + Math.random() * 2.5,
+                            alpha: 0.35 + Math.random() * 0.45
+                        });
+                    }
+
+                    if (caPiece.mass <= 0) {
+                        waterLabState = 'finished';
+                        waterStateReadout.textContent = 'Hoàn tất • Dung dịch hồng đục sữa Ca(OH)₂';
+                        waterStateReadout.className = 'text-ivory';
+                    }
+                }
+
+                // 1. Vẽ nền nước & hiệu ứng chuyển hồng Phenolphthalein pha vẩn đục trắng sữa Ca(OH)2
+                const waterH = waterBottomY - waterLevelY;
+                waterCtx.fillStyle = `rgba(56, 189, 248, ${0.15 * (1 - solutionProgress * 0.8)})`;
+                waterCtx.fillRect(beakerX + 4, waterLevelY, beakerW - 8, waterH);
+
+                // Lớp hồng cánh sen của Phenolphthalein
+                const pinkGrad = waterCtx.createLinearGradient(0, waterLevelY, 0, waterBottomY);
+                const pAlpha = solutionProgress * 0.52;
+                pinkGrad.addColorStop(0, `rgba(244, 114, 182, ${pAlpha})`);
+                pinkGrad.addColorStop(1, `rgba(219, 39, 119, ${pAlpha * 1.15})`);
+                waterCtx.fillStyle = pinkGrad;
+                waterCtx.fillRect(beakerX + 4, waterLevelY, beakerW - 8, waterH);
+
+                // Lớp vẩn đục trắng sữa (nước vôi đục) tăng dần từ đáy lên
+                const milkGrad = waterCtx.createLinearGradient(0, waterLevelY, 0, waterBottomY);
+                const mAlpha = solutionProgress * cfg.turbidityMax * 0.48;
+                milkGrad.addColorStop(0, `rgba(248, 245, 240, ${mAlpha * 0.55})`);
+                milkGrad.addColorStop(1, `rgba(248, 245, 240, ${mAlpha})`);
+                waterCtx.fillStyle = milkGrad;
+                waterCtx.fillRect(beakerX + 4, waterLevelY, beakerW - 8, waterH);
+
+                // Đường mặt thoáng
+                waterCtx.beginPath();
+                waterCtx.moveTo(beakerX + 4, waterLevelY);
+                waterCtx.lineTo(beakerX + beakerW - 4, waterLevelY);
+                waterCtx.strokeStyle = solutionProgress > 0.2 ? 'rgba(249, 168, 212, 0.75)' : 'rgba(125, 211, 252, 0.6)';
+                waterCtx.lineWidth = 2;
+                waterCtx.stroke();
+
+                // 2. Vẽ các hạt kết tủa trắng sữa Ca(OH)2 lơ lửng
+                precipitateParticles.forEach(p => {
+                    p.x += p.vx * dt;
+                    p.y += p.vy * dt;
+                    p.vy *= 0.97;
+                    p.vx += (Math.random() - 0.5) * 15 * dt;
+
+                    if (p.x < beakerX + 10) p.x = beakerX + 10;
+                    if (p.x > beakerX + beakerW - 10) p.x = beakerX + beakerW - 10;
+                    if (p.y < waterLevelY + 6) p.y = waterLevelY + 6;
+                    if (p.y > waterBottomY - 4) p.y = waterBottomY - 4;
+
+                    waterCtx.beginPath();
+                    waterCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    waterCtx.fillStyle = `rgba(255, 250, 245, ${p.alpha * solutionProgress})`;
+                    waterCtx.fill();
+                });
+
+                // 3. Cập nhật & vẽ bọt khí H2 bay lên mặt thoáng
+                for (let i = h2Bubbles.length - 1; i >= 0; i--) {
+                    const b = h2Bubbles[i];
+                    b.x += b.vx * dt;
+                    b.y += b.vy * dt;
+                    if (b.y <= waterLevelY) {
+                        h2Bubbles.splice(i, 1);
+                        continue;
+                    }
+                    waterCtx.beginPath();
+                    waterCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+                    waterCtx.strokeStyle = `rgba(255, 255, 255, ${b.alpha})`;
+                    waterCtx.lineWidth = 1.2;
+                    waterCtx.stroke();
+                }
+
+                // 4. Vẽ mẩu kim loại Canxi (chìm ở đáy cốc)
+                if (waterLabState !== 'finished') {
+                    waterCtx.save();
+                    waterCtx.beginPath();
+                    waterCtx.arc(caPiece.x, caPiece.y, caPiece.radius, 0, Math.PI * 2);
+                    const caGrad = waterCtx.createRadialGradient(
+                        caPiece.x - caPiece.radius * 0.3,
+                        caPiece.y - caPiece.radius * 0.3,
+                        1,
+                        caPiece.x,
+                        caPiece.y,
+                        caPiece.radius
+                    );
+                    caGrad.addColorStop(0, '#f8fafc');
+                    caGrad.addColorStop(0.6, '#cbd5e1');
+                    caGrad.addColorStop(1, '#475569');
+                    waterCtx.fillStyle = caGrad;
+                    waterCtx.fill();
+                    waterCtx.strokeStyle = '#fb923c';
+                    waterCtx.lineWidth = 1.4;
+                    waterCtx.stroke();
+
+                    if (waterLabState === 'idle') {
+                        waterCtx.fillStyle = '#fed7aa';
+                        waterCtx.font = 'bold 11px "Inter", sans-serif';
+                        waterCtx.textAlign = 'center';
+                        waterCtx.fillText(`Mẩu Canxi (${selectedCaMass}g • 1.55 g/cm³)`, caPiece.x, caPiece.y - caPiece.radius - 9);
+                    }
+                    waterCtx.restore();
+                }
+
+                // 5. Vẽ cốc thủy tinh (Beaker)
+                waterCtx.strokeStyle = 'rgba(203, 213, 225, 0.55)';
+                waterCtx.lineWidth = 3;
+                waterCtx.lineCap = 'round';
+                waterCtx.lineJoin = 'round';
+                waterCtx.beginPath();
+                waterCtx.moveTo(beakerX - 6, beakerY);
+                waterCtx.lineTo(beakerX, beakerY + 8);
+                waterCtx.lineTo(beakerX, beakerY + beakerH - 12);
+                waterCtx.quadraticCurveTo(beakerX, beakerY + beakerH, beakerX + 12, beakerY + beakerH);
+                waterCtx.lineTo(beakerX + beakerW - 12, beakerY + beakerH);
+                waterCtx.quadraticCurveTo(beakerX + beakerW, beakerY + beakerH, beakerX + beakerW, beakerY + beakerH - 12);
+                waterCtx.lineTo(beakerX + beakerW, beakerY + 8);
+                waterCtx.lineTo(beakerX + beakerW + 6, beakerY);
+                waterCtx.stroke();
+
+                // Vạch chia ml
+                waterCtx.fillStyle = 'rgba(148, 163, 184, 0.5)';
+                waterCtx.font = '10px "JetBrains Mono", monospace';
+                waterCtx.textAlign = 'left';
+                for (let m = 1; m <= 4; m++) {
+                    const tickY = beakerY + beakerH - m * (beakerH * 0.2);
+                    waterCtx.fillRect(beakerX + 8, tickY, 10, 1.5);
+                    waterCtx.fillText(`${m * 100}ml`, beakerX + 22, tickY + 3);
+                }
+
+                waterCtx.fillStyle = 'rgba(248, 245, 240, 0.7)';
+                waterCtx.font = '11px "Inter", sans-serif';
+                waterCtx.textAlign = 'center';
+                waterCtx.fillText('H₂O + Phenolphthalein (ρ_Ca = 1.55 g/cm³ > ρ_H₂O)', width / 2, beakerY + beakerH + 18);
+            }
+
+            requestAnimationFrame(drawWaterLab);
+        }
+
+        // ============================================================
+        // CHẾ ĐỘ 2: THÍ NGHIỆM THỬ MÀU NGỌN LỬA BUNSEN (FLAME TEST Ca2+)
+        // ============================================================
+        const flameCanvas = document.getElementById('flameCanvas');
+        const flameCtx = flameCanvas.getContext('2d');
+        const flameWrapper = document.getElementById('flame-canvas-wrapper');
+
+        const toggleWireBtn = document.getElementById('toggleWireBtn');
+        const toggleWireBtnText = document.getElementById('toggleWireBtnText');
+        const flameSampleLabel = document.getElementById('flame-sample-label');
+        const flameColorLabel = document.getElementById('flame-color-label');
+
+        let isCaInFlame = false;
+        let wireInsertion = 0; // 0: ở ngoài, 1: đưa vào tâm ngọn lửa
+        let bunsenParticles = [];
+        let lastFlameTime = 0;
+
+        toggleWireBtn.addEventListener('click', () => {
+            isCaInFlame = !isCaInFlame;
+            if (isCaInFlame) {
+                toggleWireBtnText.textContent = 'Rút que thử muối CaCl₂ ra ngoài';
+                flameSampleLabel.textContent = 'Muối Canxi Clorua (CaCl₂) trên que Platin';
+                flameColorLabel.textContent = 'Đỏ gạch / Cam đỏ đặc trưng (~622 nm)';
+                flameColorLabel.className = 'text-[#ff5a36]';
+            } else {
+                toggleWireBtnText.textContent = 'Đưa que tẩm muối CaCl₂ vào ngọn lửa';
+                flameSampleLabel.textContent = 'Que Platin sạch (Chưa tẩm muối)';
+                flameColorLabel.textContent = 'Xanh lam nhạt (Đốt khí gas)';
+                flameColorLabel.className = 'text-cyan-300';
+            }
+        });
+
+        function resizeFlameCanvas() {
+            const rect = flameWrapper.getBoundingClientRect();
+            if (rect.width === 0) return;
+            const dpr = window.devicePixelRatio || 1;
+            flameCanvas.width = rect.width * dpr;
+            flameCanvas.height = rect.height * dpr;
+            flameCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function drawFlameLab(timestamp) {
+            if (!lastFlameTime) lastFlameTime = timestamp;
+            const dt = Math.min(0.05, (timestamp - lastFlameTime) / 1000);
+            lastFlameTime = timestamp;
+
+            if (!panelFlameLab.classList.contains('hidden')) {
+                const width = flameWrapper.clientWidth;
+                const height = flameWrapper.clientHeight;
+                flameCtx.clearRect(0, 0, width, height);
+
+                const burnerX = width * 0.44;
+                const burnerTopY = height * 0.72;
+                const burnerBottomY = height * 0.92;
+
+                // Chuyển động mượt của que Platin đưa mẫu CaCl2 vào ngọn lửa
+                const targetWire = isCaInFlame ? 1 : 0;
+                wireInsertion += (targetWire - wireInsertion) * Math.min(1, dt * 6);
+
+                // Sinh hạt ngọn lửa Bunsen
+                for (let i = 0; i < 6; i++) {
+                    const isUpperFlame = Math.random() > 0.35;
+                    const inCaZone = wireInsertion > 0.65 && isUpperFlame;
+                    bunsenParticles.push({
+                        x: burnerX + (Math.random() - 0.5) * 16,
+                        y: burnerTopY - 4,
+                        vx: (Math.random() - 0.5) * 24,
+                        vy: -110 - Math.random() * 90,
+                        size: 10 + Math.random() * 14,
+                        life: 1.0,
+                        isBrickRed: inCaZone
+                    });
+                }
+
+                // Hào quang phát sáng xung quanh ngọn lửa
+                const auraGrad = flameCtx.createRadialGradient(burnerX, burnerTopY - 85, 10, burnerX, burnerTopY - 85, 140);
+                if (wireInsertion > 0.65) {
+                    auraGrad.addColorStop(0, 'rgba(255, 90, 54, 0.34)');
+                    auraGrad.addColorStop(0.6, 'rgba(251, 146, 60, 0.12)');
+                } else {
+                    auraGrad.addColorStop(0, 'rgba(56, 189, 248, 0.22)');
+                    auraGrad.addColorStop(0.6, 'rgba(37, 99, 235, 0.08)');
+                }
+                auraGrad.addColorStop(1, 'rgba(9, 13, 22, 0)');
+                flameCtx.fillStyle = auraGrad;
+                flameCtx.fillRect(0, 0, width, height);
+
+                // Cập nhật & vẽ các hạt ngọn lửa
+                for (let i = bunsenParticles.length - 1; i >= 0; i--) {
+                    const f = bunsenParticles[i];
+                    f.x += f.vx * dt;
+                    f.y += f.vy * dt;
+                    f.vx *= 0.96;
+                    f.life -= dt * 1.35;
+                    f.size *= 0.975;
+
+                    if (f.life <= 0) {
+                        bunsenParticles.splice(i, 1);
+                        continue;
+                    }
+
+                    const grad = flameCtx.createRadialGradient(f.x, f.y, 1, f.x, f.y, f.size);
+                    if (f.isBrickRed && f.y < burnerTopY - 35) {
+                        // Màu đỏ gạch / cam đỏ đặc trưng của ion Ca2+
+                        grad.addColorStop(0, `rgba(255, 220, 180, ${f.life * 0.9})`);
+                        grad.addColorStop(0.45, `rgba(255, 90, 54, ${f.life * 0.85})`);
+                        grad.addColorStop(0.8, `rgba(234, 88, 12, ${f.life * 0.45})`);
+                        grad.addColorStop(1, 'rgba(194, 65, 12, 0)');
+                    } else {
+                        // Ngọn lửa xanh lam chuẩn của đèn Bunsen
+                        grad.addColorStop(0, `rgba(186, 230, 253, ${f.life * 0.85})`);
+                        grad.addColorStop(0.5, `rgba(56, 189, 248, ${f.life * 0.55})`);
+                        grad.addColorStop(1, 'rgba(37, 99, 235, 0)');
+                    }
+
+                    flameCtx.beginPath();
+                    flameCtx.arc(f.x, f.y, f.size, 0, Math.PI * 2);
+                    flameCtx.fillStyle = grad;
+                    flameCtx.fill();
+                }
+
+                // Vẽ lõi xanh nón trong của đèn Bunsen
+                flameCtx.beginPath();
+                flameCtx.moveTo(burnerX - 11, burnerTopY);
+                flameCtx.quadraticCurveTo(burnerX, burnerTopY - 68, burnerX + 11, burnerTopY);
+                flameCtx.fillStyle = 'rgba(125, 211, 252, 0.55)';
+                flameCtx.fill();
+
+                // Vẽ thân đèn đốt Bunsen kim loại
+                const pipeGrad = flameCtx.createLinearGradient(burnerX - 14, 0, burnerX + 14, 0);
+                pipeGrad.addColorStop(0, '#475569');
+                pipeGrad.addColorStop(0.5, '#cbd5e1');
+                pipeGrad.addColorStop(1, '#334155');
+                flameCtx.fillStyle = pipeGrad;
+                flameCtx.fillRect(burnerX - 13, burnerTopY, 26, burnerBottomY - burnerTopY);
+
+                // Chân đế đèn Bunsen
+                flameCtx.fillStyle = '#1e293b';
+                flameCtx.beginPath();
+                flameCtx.roundRect(burnerX - 42, burnerBottomY, 84, 14, 6);
+                flameCtx.fill();
+                flameCtx.strokeStyle = '#475569';
+                flameCtx.lineWidth = 1.5;
+                flameCtx.stroke();
+
+                // Vẽ que thử Platin có vòng khuyên chứa muối CaCl2
+                const wireTipX = (width * 0.82) - wireInsertion * (width * 0.82 - burnerX);
+                const wireTipY = burnerTopY - 65;
+
+                // Tay cầm cách nhiệt bên phải
+                flameCtx.strokeStyle = '#94a3b8';
+                flameCtx.lineWidth = 2.5;
+                flameCtx.beginPath();
+                flameCtx.moveTo(wireTipX + 8, wireTipY);
+                flameCtx.lineTo(wireTipX + 125, wireTipY + 18);
+                flameCtx.stroke();
+
+                // Cán cầm thủy tinh/nhựa
+                flameCtx.strokeStyle = '#ff5a36';
+                flameCtx.lineWidth = 7;
+                flameCtx.lineCap = 'round';
+                flameCtx.beginPath();
+                flameCtx.moveTo(wireTipX + 85, wireTipY + 12);
+                flameCtx.lineTo(wireTipX + 145, wireTipY + 21);
+                flameCtx.stroke();
+
+                // Vòng khuyên Platin chứa tinh thể muối CaCl2 trắng ngà
+                flameCtx.beginPath();
+                flameCtx.arc(wireTipX, wireTipY, 6, 0, Math.PI * 2);
+                flameCtx.strokeStyle = '#e2e8f0';
+                flameCtx.lineWidth = 2;
+                flameCtx.stroke();
+
+                flameCtx.beginPath();
+                flameCtx.arc(wireTipX, wireTipY, 3.8, 0, Math.PI * 2);
+                flameCtx.fillStyle = wireInsertion > 0.65 ? '#ffedd5' : '#f8f5f0';
+                flameCtx.fill();
+
+                // Nhãn chú thích trực tiếp trên Canvas
+                flameCtx.fillStyle = 'rgba(248, 245, 240, 0.75)';
+                flameCtx.font = '11px "Inter", sans-serif';
+                flameCtx.textAlign = 'center';
+                flameCtx.fillText('Đèn đốt Bunsen • Thử màu ngọn lửa ion Ca²⁺', width / 2, burnerBottomY + 28);
+            }
+
+            requestAnimationFrame(drawFlameLab);
+        }
+
+        // Cập nhật kích thước responsive cho tất cả Canvas
+        window.addEventListener('resize', () => {
+            resizeAtomCanvas();
+            resizeWaterCanvas();
+            resizeFlameCanvas();
+        });
+
+        // Khởi chạy toàn bộ ứng dụng sau khi trang tải xong
+        window.onload = function () {
+            renderShellButtons();
+            updateAtomHeaderStatus();
+            resizeAtomCanvas();
+            resizeWaterCanvas();
+            resizeFlameCanvas();
+            resetWaterLab();
+            requestAnimationFrame(drawAtom);
+            requestAnimationFrame(drawWaterLab);
+            requestAnimationFrame(drawFlameLab);
+        };
+    </script>
+</body>
+</html>
